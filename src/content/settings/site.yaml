@@ -2,3 +2,46 @@
 siteName: CacheMore
 tagline: Treasure tourism and geocaching adventures
 # contactEmail: hello@example.com
+
+footer:
+  heading: CacheMore 2026
+  # Each line below is shown on its own line under the heading.
+  details:
+    - Geocaching Event
+    - Morgantown, West Virginia
+    - June 26 - 28, 2026
+  # icon must be one of: event, facebook, group, mail
+  socialLinks:
+    - label: Event Page
+      link: https://coord.info/GCBEBMA
+      icon: event
+    - label: Facebook
+      link: https://www.facebook.com/profile.php?id=61558526174705
+      icon: facebook
+    - label: Community Group
+      link: https://www.facebook.com/groups/2150783441954120
+      icon: group
+    - label: Mailing List
+      link: https://geowoodstockxxi.us17.list-manage.com/subscribe?u=8fcc636b5362e252a516c4a10&id=68d2e501c0
+      icon: mail
+  # A link starting with / goes to a page on this site; a full https:// link opens another site in a new tab.
+  quickLinksHeading: Quick Links
+  quickLinks:
+    - label: Home
+      link: /
+    - label: Schedule
+      link: /cachemore/schedule/
+    - label: Registration
+      link: /cachemore/register/
+    - label: Travel & Lodging
+      link: /cachemore/travel/
+    - label: What to Expect
+      link: /cachemore/about/
+    - label: FAQs
+      link: /cachemore/faqs/
+    - label: Sponsors
+      link: /cachemore/sponsors/
+  # To change the map: in Google Maps, Share → Embed a map, and copy only the src="..." link.
+  map:
+    embedLink: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9400.605678906746!2d-80.03521567883406!3d39.63810638345896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x883579357e350f2f%3A0xad6f29585796b9fe!2sMylan%20Park!5e0!3m2!1sen!2sus!4v1739558531179!5m2!1sen!2sus
+    label: Map of Mylan Park, Morgantown, West Virginia

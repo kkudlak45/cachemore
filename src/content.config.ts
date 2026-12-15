@@ -24,6 +24,30 @@ const settings = defineCollection({
     siteName: z.string(),
     tagline: z.string(),
     contactEmail: z.email().optional(),
+    footer: z.object({
+      heading: z.string(),
+      details: z.array(z.string()),
+      socialLinks: z.array(
+        z.object({
+          label: z.string(),
+          link: z.url(),
+          icon: z.enum(['event', 'facebook', 'group', 'mail']),
+        }),
+      ),
+      quickLinksHeading: z.string(),
+      quickLinks: z.array(
+        z.object({
+          label: z.string(),
+          link: z.string(),
+        }),
+      ),
+      map: z
+        .object({
+          embedLink: z.url().startsWith('https://www.google.com/maps/embed'),
+          label: z.string(),
+        })
+        .optional(),
+    }),
   }),
 });
 

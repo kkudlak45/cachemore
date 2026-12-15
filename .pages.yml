@@ -51,3 +51,69 @@ content:
       - name: contactEmail
         label: Contact email
         type: string
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+            required: true
+          - name: details
+            label: Detail lines (each shown on its own line under the heading)
+            type: string
+            list: true
+          - name: socialLinks
+            label: Social links (icon buttons, open in a new tab)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label (read aloud by screen readers, shown on hover)
+                type: string
+                required: true
+              - name: link
+                label: Link (full https:// address)
+                type: string
+                required: true
+              - name: icon
+                label: Icon
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: event
+                      label: Calendar (event page)
+                    - value: facebook
+                      label: Facebook
+                    - value: group
+                      label: People (community group)
+                    - value: mail
+                      label: Envelope (mailing list)
+          - name: quickLinksHeading
+            label: Quick links heading
+            type: string
+            required: true
+          - name: quickLinks
+            label: Quick links
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: link
+                label: Link (/page/ for this site, or a full https:// address for another site)
+                type: string
+                required: true
+          - name: map
+            label: Map (optional)
+            type: object
+            fields:
+              - name: embedLink
+                label: Google Maps embed link (Share → Embed a map, copy only the src="..." address)
+                type: string
+              - name: label
+                label: Map description (read aloud by screen readers)
+                type: string
