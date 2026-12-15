@@ -43,9 +43,21 @@ public/                    # favicons and other files served as-is
 ```
 
 Planned additions:
+
 - A `cachemore` collection (`src/content/cachemore/<year>.md`) with routes `/cachemore/` (the current year) and `/cachemore/[year]/` (archive).
 - A `team` collection.
-- A `[...slug].astro` route, so a new page needs only a new Markdown file.
+
+Every file in `src/content/pages/` except `home.md` is published at `/<filename>/` by `src/pages/[...slug].astro`.
+
+## Editing UI: Pages CMS
+
+Non-technical editors use [Pages CMS](https://pagescms.org), which edits this repo through GitHub. Each save is a commit to `main`, and every commit triggers a deploy. `.pages.yml` at the repo root tells Pages CMS which folders and files to show and which form fields to use for each.
+
+- `.pages.yml` lists **collections (folders) and settings files**, not individual pages. A new page in an existing folder needs no config change.
+- **Whenever a collection's schema in `src/content.config.ts` changes, update `.pages.yml` to match.** That covers adding, renaming or removing fields and adding new collections. Otherwise editors either can't see the field or save files that fail the build.
+- A Markdown body is the special `body` field (`type: rich-text`).
+- Saving through Pages CMS may drop comments from YAML files. Don't put anything important in YAML comments.
+- Images/media are not configured yet. When adding them, make sure saved paths work with the base path (see `url()`).
 
 ## Deployment
 
@@ -56,7 +68,7 @@ Planned additions:
 
 ## Conventions
 
-- **Comments:** Write self-documenting code: clear names and small, obvious components. Only comment when it adds what the code can't say, such as a non-obvious *why*, a workaround, or an external constraint. Don't write comments that restate the code, label sections, or describe what a file is. The one exception is comments in editor-facing content files (e.g. `site.yaml`), which guide non-technical editors.
+- **Comments:** Write self-documenting code: clear names and small, obvious components. Only comment when it adds what the code can't say, such as a non-obvious _why_, a workaround, or an external constraint. Don't write comments that restate the code, label sections, or describe what a file is. The one exception is comments in editor-facing content files (e.g. `site.yaml`), which guide non-technical editors.
 - Editor copy belongs in `src/content/`, never hard-coded in components or pages.
 - Values an editor might change (contact info, social links, current event year) go in `src/content/settings/`.
 - If a value or pattern appears twice, turn it into a token or a component. Components use tokens, not hard-coded colors or sizes.
@@ -76,5 +88,4 @@ Planned additions:
 
 - The custom domain name.
 - The names and paths of the two legacy sites.
-- **(proposed)** An editing UI for non-technical editors. Pages CMS (pagescms.org, configured via `.pages.yml`) works with a static GitHub Pages site and needs no server. The fallback is editing Markdown in the GitHub web UI.
 - Brand: colors, fonts, logo. `tokens.css` holds a placeholder palette (forest green and gold).

@@ -1,0 +1,53 @@
+content:
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    filename: '{primary}.md'
+    view:
+      fields: [title, description]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description (shown in search results and link previews)
+        type: text
+        required: true
+      - name: hero
+        label: Hero banner (optional)
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: subheading
+            label: Subheading
+            type: string
+          - name: buttonText
+            label: Button text
+            type: string
+          - name: buttonLink
+            label: Button link
+            type: string
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: site-settings
+    label: Site settings
+    type: file
+    path: src/content/settings/site.yaml
+    fields:
+      - name: siteName
+        label: Site name
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+        required: true
+      - name: contactEmail
+        label: Contact email
+        type: string
