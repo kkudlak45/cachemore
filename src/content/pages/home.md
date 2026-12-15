@@ -3,7 +3,7 @@ title: Welcome
 description: CacheMore — treasure tourism, geocaching, and the annual CacheMore event.
 hero:
   heading: Adventure is hidden all around you
-  subheading: Treasure tourism, geocaching, and the annual CacheMore event.
+  subheading: Hidden treasure, local adventures.
 ---
 
 ## Welcome to CacheMore
