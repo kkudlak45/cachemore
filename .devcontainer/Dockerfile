@@ -1,7 +1,4 @@
-FROM node:22-alpine
+FROM node:24-alpine
 
-RUN set -eux -o pipefail && \
-    apk add --no-check-certificate --no-cache --update git
-
-RUN npm config set strict-ssl false
-RUN yarn config set strict-ssl false --global
+RUN apk add --no-cache git bash libgcc libstdc++ ripgrep
+RUN corepack enable pnpm
