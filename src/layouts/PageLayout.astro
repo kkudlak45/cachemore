@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Hero from '../components/Hero.astro';
+
+interface Props {
+  entry: CollectionEntry<'pages'>;
+}
+
+const { entry } = Astro.props;
+const { title, description, hero } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={title} description={description}>
+  {hero && <Hero {...hero} />}
+  <Container>
+    <article class="prose">
+      <Content />
+    </article>
+  </Container>
+</BaseLayout>

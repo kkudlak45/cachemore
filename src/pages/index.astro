@@ -1,0 +1,9 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+
+const entry = await getEntry('pages', 'home');
+if (!entry) throw new Error('Missing src/content/pages/home.md');
+---
+
+<PageLayout entry={entry} />

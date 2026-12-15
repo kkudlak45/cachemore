@@ -19,7 +19,8 @@
       "extensions": [
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
-        "naumovs.color-highlight"
+        "naumovs.color-highlight",
+        "astro-build.astro-vscode"
       ],
       "settings": {
         "eslint.format.enable": true,

@@ -1,0 +1,40 @@
+---
+import Container from './Container.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  siteName: string;
+}
+
+const { siteName } = Astro.props;
+---
+
+<header>
+  <Container>
+    <nav aria-label="Main">
+      <a class="brand" href={url('/')}>
+        {siteName}
+      </a>
+    </nav>
+  </Container>
+</header>
+
+<style>
+  header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-3);
+  }
+  .brand {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+</style>

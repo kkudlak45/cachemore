@@ -1,0 +1,80 @@
+# CLAUDE.md
+
+Context for working in this repo. Sections marked **(proposed)** are not decided yet. Confirm them before building on them, then update this file.
+
+## What we're building
+
+The website for **CacheMore**, a small local business (3 people) built around **treasure tourism and geocaching**. The business also runs an annual geocaching event, also called **CacheMore**. Each year adds new event content, and past years stay up as an archive.
+
+- **Hosting:** GitHub Pages, eventually on a custom domain. The site is fully static, with no backend.
+- **Editors:** Copy must be easy for a mostly non-technical person to change. Keep content separate from code, so fixing a typo or updating a date never means touching a component.
+- **Content source:** Copy and ideas usually arrive as a Google Doc from the product stakeholder. A developer (or Claude) turns them into site content.
+- **Future scope:** Two older React + MUI sites will move into this one under their own URL paths (e.g. `/<old-site>/`). Rewriting them from scratch is expected.
+
+## Stack
+
+- **Astro** (static output) with TypeScript in strict mode. Pages ship no JavaScript by default. If something needs interactivity, make it an island, in React if that's useful.
+- **Content collections:** Markdown/MDX and YAML under `src/content/`, with a Zod schema for each collection in `src/content.config.ts`. A bad edit fails the build, and the live site stays as it was.
+- **Styling:** Design tokens are CSS custom properties in `src/styles/tokens.css`. Base styles are in `src/styles/global.css`, and components use scoped `<style>`. No MUI, no CSS framework.
+- **pnpm** on Node 24 (devcontainer). Prettier with `prettier-plugin-astro`.
+
+## Commands
+
+- `pnpm dev`: dev server at http://localhost:4321
+- `pnpm build`: runs `astro check` (type check), then the static build into `dist/`
+- `pnpm preview`: serves `dist/`
+- `pnpm format`: Prettier
+
+## Layout
+
+```
+src/
+  content.config.ts        # collection schemas
+  content/
+    pages/                 # one .md per page (home.md, ...)
+    settings/site.yaml     # site name, tagline, contact info
+  layouts/                 # BaseLayout (html shell), PageLayout (renders a `pages` entry)
+  components/              # Header, Footer, Hero, Button, Container
+  lib/                     # url() for base-path-safe links, getSiteSettings()
+  pages/                   # routes, kept thin: load an entry and hand it to a layout
+  styles/                  # tokens.css, global.css
+public/                    # favicons and other files served as-is
+.github/workflows/deploy.yml
+```
+
+Planned additions:
+- A `cachemore` collection (`src/content/cachemore/<year>.md`) with routes `/cachemore/` (the current year) and `/cachemore/[year]/` (archive).
+- A `team` collection.
+- A `[...slug].astro` route, so a new page needs only a new Markdown file.
+
+## Deployment
+
+- `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on every push to `main`, and can also be started by hand.
+- `actions/configure-pages` reads the repo's Pages settings and passes them to the build as `SITE`/`BASE` env vars. The same code works at `<user>.github.io/cachemore/` and on a custom domain.
+- The custom domain is set in the repo's **Settings → Pages**. With Actions-based deploys, a `public/CNAME` file is ignored, so don't add one.
+- Because the base path can change, build every internal link and `public/` asset path with `url()` from `src/lib/url.ts`. Never hard-code `/something`.
+
+## Conventions
+
+- **Comments:** Write self-documenting code: clear names and small, obvious components. Only comment when it adds what the code can't say, such as a non-obvious *why*, a workaround, or an external constraint. Don't write comments that restate the code, label sections, or describe what a file is. The one exception is comments in editor-facing content files (e.g. `site.yaml`), which guide non-technical editors.
+- Editor copy belongs in `src/content/`, never hard-coded in components or pages.
+- Values an editor might change (contact info, social links, current event year) go in `src/content/settings/`.
+- If a value or pattern appears twice, turn it into a token or a component. Components use tokens, not hard-coded colors or sizes.
+- Name frontmatter fields in plain English (`eventDate`, `registrationLink`), because editors will read them.
+- Images: use `astro:assets` `<Image>`, and make alt text required in the schema.
+- Accessibility: semantic HTML, sufficient contrast, keyboard-reachable interactive elements, visible focus.
+- Keep the site static. Use a third-party embed (forms, ticketing) instead of adding a backend.
+
+## Turning a Google Doc into content
+
+1. Export the doc as Markdown (File → Download → Markdown), or paste it in.
+2. Split it into the right collection entries. Move structured facts (dates, links, prices) into frontmatter.
+3. Strip Google Docs artifacts: escaped characters, stray bold, smart quotes in URLs.
+4. Ideas that aren't copy ("maybe we add X") go in the PR description or a TODO, not on the page.
+
+## Open questions
+
+- The custom domain name.
+- The names and paths of the two legacy sites.
+- **(proposed)** An editing UI for non-technical editors. Pages CMS (pagescms.org, configured via `.pages.yml`) works with a static GitHub Pages site and needs no server. The fallback is editing Markdown in the GitHub web UI.
+- Brand: colors, fonts, logo. `tokens.css` holds a placeholder palette (forest green and gold).
