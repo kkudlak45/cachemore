@@ -1,0 +1,209 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Container from '../Container.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
+import { resolveLink } from '../../lib/url';
+
+interface Props {
+  stories: CollectionEntry<'home'>['data']['stories'];
+}
+
+const { stories } = Astro.props;
+---
+
+<section class="stories" aria-labelledby="stories-heading" data-carousel>
+  <Container>
+    <div class="top">
+      <div class="titles">
+        <Eyebrow>{stories.eyebrow}</Eyebrow>
+        <h2 id="stories-heading">{stories.heading}</h2>
+      </div>
+      <div class="controls">
+        <a class="view-all" href={resolveLink(stories.viewAllLink)}>
+          {stories.viewAllText}
+        </a>
+        <button
+          class="arrow previous"
+          type="button"
+          aria-label="Previous stories"
+          data-previous
+        >
+          <Icon name="arrow-left" size={20} />
+        </button>
+        <button
+          class="arrow next"
+          type="button"
+          aria-label="Next stories"
+          data-next
+        >
+          <Icon name="arrow-right" size={20} />
+        </button>
+      </div>
+    </div>
+    <ul
+      class="track"
+      role="list"
+      tabindex="0"
+      aria-label={stories.heading}
+      data-track
+    >
+      {stories.items.map((story) => (
+        <li>
+          <a href={resolveLink(story.link)}>
+            <PhotoSlot
+              photo={story.photo}
+              tone="strong"
+              sizes="(min-width: 64rem) 350px, (min-width: 40rem) 50vw, 85vw"
+              class="story-photo"
+            />
+            <Eyebrow size="sm">{story.collection}</Eyebrow>
+            <span class="title">{story.title}</span>
+            <span class="date">{story.date}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>('[data-carousel]')
+    .forEach((carousel) => {
+      const track = carousel.querySelector<HTMLElement>('[data-track]');
+      if (!track) return;
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+      const scroll = (direction: number) =>
+        track.scrollBy({
+          left: direction * (track.clientWidth + gap()),
+          behavior: 'smooth',
+        });
+
+      carousel
+        .querySelector('[data-previous]')
+        ?.addEventListener('click', () => scroll(-1));
+      carousel
+        .querySelector('[data-next]')
+        ?.addEventListener('click', () => scroll(1));
+    });
+</script>
+
+<style>
+  .stories {
+    padding-block: var(--space-8) var(--space-5);
+    background: var(--color-mist);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: 2.25rem;
+  }
+  .titles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-display);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .view-all {
+    margin-right: var(--space-3);
+    font-size: var(--text-md);
+    font-weight: 700;
+    color: var(--color-blue);
+  }
+  .view-all:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .previous {
+    border: 2px solid var(--color-navy);
+    background: var(--color-bg);
+    color: var(--color-navy);
+  }
+  .next {
+    border: none;
+    background: var(--color-navy);
+    color: var(--color-on-dark);
+  }
+  .track {
+    --per-view: 3;
+    display: flex;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0 0 6px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track li {
+    flex: 0 0
+      calc((100% - (var(--per-view) - 1) * var(--space-6)) / var(--per-view));
+    scroll-snap-align: start;
+  }
+  .track a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .track :global(.story-photo) {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+  }
+  .title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .track a:hover .title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .date {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 63.99rem) {
+    .track {
+      --per-view: 2;
+    }
+  }
+  @media (max-width: 39.99rem) {
+    .track {
+      --per-view: 1.15;
+      gap: var(--space-4);
+    }
+    .track li {
+      flex-basis: 85%;
+    }
+    .arrow {
+      display: none;
+    }
+  }
+</style>

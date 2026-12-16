@@ -1,30 +1,71 @@
 :root {
-  --color-bg: #fbf8f1;
-  --color-surface: #ffffff;
-  --color-text: #1f2a24;
-  --color-text-muted: #55625a;
-  --color-primary: #2f6b4f;
-  --color-primary-contrast: #ffffff;
-  --color-accent: #c8892b;
-  --color-border: #e3ddd0;
+  --color-navy: #1e3a5f;
+  --color-blue: #2f5584;
+  --color-gold: #e2b33c;
+  --color-gold-on-blue: #f0c55a;
+  --color-orange: #f08a3e;
+  --color-orange-light: #ffb27a;
+  --color-rust: #a84e16;
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: Georgia, 'Times New Roman', serif;
-  --text-sm: 0.875rem;
+  --color-ink: #1c2b3d;
+  --color-text: #3a4a5c;
+  --color-text-muted: #56677a;
+  --color-bg: #ffffff;
+  --color-mist: #e6ecf3;
+  --color-mist-light: #eef3f8;
+  --color-card: #f4f7fa;
+  --color-placeholder: #e3eaf2;
+  --color-placeholder-strong: #cfd9e6;
+  --color-placeholder-text: #4a5c70;
+
+  --color-on-dark: #ffffff;
+  --color-on-dark-soft: #d9e2ee;
+  --color-on-dark-muted: #c4d0df;
+  --color-divider-dark: #3f5d84;
+  --color-photo-on-dark: #3c5f86;
+  --color-social: #3c657e;
+  --color-hills-far: #a9bbd1;
+  --color-hills-near: #6886ab;
+
+  --font-body:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: clamp(2rem, 5vw, 3.25rem);
+  --text-md: 1.0625rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.3125rem;
+  --text-card-title: 1.875rem;
+  --text-hero: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-display: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem);
+  --text-stat: clamp(3rem, 2.4rem + 2vw, 4rem);
   --leading: 1.6;
+  --leading-tight: 1.35;
+
+  --tracking-label: 0.15em;
+  --tracking-button: 0.06em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2.5rem;
-  --space-6: 4rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 
   --content-width: 70ch;
-  --page-width: 72rem;
-  --radius: 0.5rem;
+  --page-width: 70rem;
+  --page-width-wide: 77.5rem;
+  --page-gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+
+  --radius-sm: 0.625rem;
+  --radius: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+
+  --header-height: 5.25rem;
+  --shadow-panel: 0 18px 30px rgb(30 58 95 / 0.18);
 }

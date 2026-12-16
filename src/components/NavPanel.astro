@@ -1,0 +1,199 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import EventCard from './EventCard.astro';
+import Icon from './Icon.astro';
+import PhotoSlot from './PhotoSlot.astro';
+import SocialLinks from './SocialLinks.astro';
+import type { CacheMoreEvent } from '../lib/events';
+import { getSiteSettings } from '../lib/settings';
+import { resolveLink } from '../lib/url';
+
+type Menu = CollectionEntry<'navigation'>['data']['menus'][number];
+
+interface Props {
+  menu: Menu;
+  event: CacheMoreEvent;
+}
+
+const { menu, event } = Astro.props;
+const { communityGroup } = await getSiteSettings();
+
+const linkAttributes = (external: boolean) =>
+  external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<div class:list={['panel-grid', { 'has-event': menu.upcomingEvent }]}>
+  {menu.upcomingEvent && (
+    <EventCard
+      event={event}
+      eyebrow={menu.upcomingEvent.eyebrow}
+      buttonText={menu.upcomingEvent.buttonText}
+    />
+  )}
+  {menu.columns.map((column, index) => (
+    <div class:list={['column', index === 0 ? 'primary' : 'secondary']}>
+      <Eyebrow tone="muted" size="sm">
+        {column.heading}
+      </Eyebrow>
+      {column.feature && (
+        <div class="feature">
+          <PhotoSlot
+            photo={{ placeholder: column.feature.placeholder }}
+            class="feature-photo"
+          />
+          <p>{column.feature.caption}</p>
+        </div>
+      )}
+      {column.links.length > 0 && (
+        <ul role="list">
+          {column.links.map((item) => (
+            <li>
+              <a
+                href={resolveLink(item.link)}
+                {...linkAttributes(item.external)}
+              >
+                <span class="link-text">
+                  {item.text}
+                  {item.external && <Icon name="external" size={14} />}
+                </span>
+                {item.date && <span class="date">{item.date}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {column.highlightLink && (
+        <a
+          class="highlight"
+          href={resolveLink(column.highlightLink.link)}
+          {...linkAttributes(column.highlightLink.external)}
+        >
+          {column.highlightLink.text}
+          {column.highlightLink.external && <Icon name="external" size={14} />}
+        </a>
+      )}
+      {column.button && (
+        <div class="button-row">
+          <Button href={column.button.link} size="md">
+            {column.button.text}
+          </Button>
+        </div>
+      )}
+      {column.showSocialLinks && <SocialLinks />}
+      {column.showCommunityGroup && (
+        <ul role="list">
+          <li>
+            <a href={resolveLink(communityGroup.link)}>
+              <span class="link-text">{communityGroup.text}</span>
+            </a>
+          </li>
+        </ul>
+      )}
+      {column.note && <p class="note">{column.note}</p>}
+    </div>
+  ))}
+</div>
+
+<style>
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+  .panel-grid.has-event {
+    grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: var(--space-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .link-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink);
+  }
+  .primary .link-text,
+  .highlight {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+  }
+  .secondary .link-text {
+    font-size: var(--text-md);
+    font-weight: 500;
+    line-height: var(--leading-tight);
+  }
+  .secondary li:has(.date) .link-text {
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+  a:hover .link-text,
+  .highlight:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .date {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+  .highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-3);
+    color: var(--color-blue);
+  }
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+  }
+  .feature :global(.feature-photo) {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+  }
+  .feature p,
+  .note {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+  .note {
+    color: var(--color-text-muted);
+  }
+  .button-row {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 63.99rem) {
+    .panel-grid,
+    .panel-grid.has-event {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+    .feature {
+      max-width: 24rem;
+    }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { getSiteSettings } from '../lib/settings';
+import { resolveLink } from '../lib/url';
+
+const { announcement } = await getSiteSettings();
+---
+
+{announcement.show && (
+  <div class="announcement">
+    <span>{announcement.text}</span>
+    {announcement.linkText && announcement.link && (
+      <a href={resolveLink(announcement.link)}>{announcement.linkText}</a>
+    )}
+  </div>
+)}
+
+<style>
+  .announcement {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    column-gap: var(--space-3);
+    min-height: 2.5rem;
+    padding: var(--space-2) var(--page-gutter);
+    background: var(--color-navy);
+    color: var(--color-on-dark);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-base);
+    line-height: 1.25;
+    letter-spacing: 0.09em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  a {
+    color: var(--color-orange-light);
+    text-decoration: underline;
+  }
+</style>

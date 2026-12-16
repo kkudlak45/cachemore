@@ -1,4 +1,269 @@
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+
 content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home/home.yaml
+    fields:
+      - name: title
+        label: Browser tab title
+        type: string
+        required: true
+      - name: description
+        label: Description (shown in search results and link previews)
+        type: text
+        required: true
+      - name: featured
+        label: Featured banner (top of the page)
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - {
+              name: buttonText,
+              label: Button text,
+              type: string,
+              required: true,
+            }
+          - {
+              name: buttonLink,
+              label: Button link,
+              type: string,
+              required: true,
+            }
+          - &photo
+            name: photo
+            label: Photo
+            type: object
+            fields:
+              - name: placeholder
+                label: Placeholder label
+                type: string
+                required: true
+                description: Shown in a grey box until a photo is added.
+              - name: image
+                label: Photo
+                type: image
+              - name: alt
+                label: Photo description (alt text)
+                type: string
+                description: Required once a photo is added. Describe what the photo shows for people who can't see it.
+      - name: countdown
+        label: Camp CacheMore countdown
+        description: The dates, location, logo and story come from the current Camp CacheMore event.
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - {
+              name: registerButtonText,
+              label: Register button text,
+              type: string,
+              required: true,
+            }
+          - {
+              name: planYourTripButtonText,
+              label: Plan your trip button text,
+              type: string,
+              required: true,
+            }
+      - name: explore
+        label: Explore your next adventure
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: intro, label: Intro, type: text, required: true }
+          - name: cards
+            label: Cards
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - {
+                  name: linkText,
+                  label: Link text,
+                  type: string,
+                  required: true,
+                }
+              - { name: link, label: Link, type: string, required: true }
+              - *photo
+      - name: logbook
+        label: Geocaches found and logbook quotes
+        type: object
+        fields:
+          - {
+              name: statLabel,
+              label: Number label,
+              type: string,
+              required: true,
+            }
+          - { name: statNumber, label: Number, type: string, required: true }
+          - {
+              name: statCaption,
+              label: Text under the number,
+              type: string,
+              required: true,
+            }
+          - {
+              name: heading,
+              label: Quotes heading,
+              type: string,
+              required: true,
+            }
+          - name: entries
+            label: Quotes
+            type: object
+            list: true
+            fields:
+              - { name: quote, label: Quote, type: text, required: true }
+              - {
+                  name: cacher,
+                  label: Cacher name,
+                  type: string,
+                  required: true,
+                }
+              - {
+                  name: geoTour,
+                  label: GeoTour name,
+                  type: string,
+                  required: true,
+                }
+      - name: partner
+        label: Partner with us
+        type: object
+        fields:
+          - {
+              name: eyebrow,
+              label: Small label above the heading,
+              type: string,
+              required: true,
+            }
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+          - name: primaryButton
+            label: Gold button
+            type: object
+            fields: &link
+              - name: text
+                label: Text
+                type: string
+                required: true
+              - name: link
+                label: Link
+                type: string
+                required: true
+                description: A page on this site starts with a slash, like /cachemore/. Use '#' until the page exists.
+          - {
+              name: secondaryButton,
+              label: Outline button,
+              type: object,
+              fields: *link,
+            }
+          - *photo
+      - name: stories
+        label: Latest stories
+        type: object
+        fields:
+          - {
+              name: eyebrow,
+              label: Small label above the heading,
+              type: string,
+              required: true,
+            }
+          - { name: heading, label: Heading, type: string, required: true }
+          - {
+              name: viewAllText,
+              label: View all link text,
+              type: string,
+              required: true,
+            }
+          - {
+              name: viewAllLink,
+              label: View all link,
+              type: string,
+              required: true,
+            }
+          - name: items
+            label: Stories
+            type: object
+            list: true
+            fields:
+              - {
+                  name: collection,
+                  label: Collection,
+                  type: string,
+                  required: true,
+                }
+              - { name: title, label: Title, type: string, required: true }
+              - { name: date, label: Date, type: string, required: true }
+              - { name: link, label: Link, type: string, required: true }
+              - *photo
+
+  - name: cachemore
+    label: Camp CacheMore events
+    type: collection
+    path: src/content/cachemore
+    filename: '{primary}.md'
+    view:
+      fields: [title, startDate, location]
+    fields:
+      - name: title
+        label: Event name
+        type: string
+        required: true
+      - name: description
+        label: Description (shown in search results and link previews)
+        type: text
+        required: true
+      - name: startDate
+        label: First day
+        type: date
+        required: true
+        description: The year of this date is the event's year, used in its address (/cachemore/2027/).
+      - name: endDate
+        label: Last day
+        type: date
+        required: true
+      - name: countdownTo
+        label: Countdown ends at
+        type: string
+        required: true
+        description: 'Date, time and time zone offset, like 2027-06-24T09:00:00-04:00 (-04:00 is Eastern summer time).'
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: logo
+        label: Event logo
+        type: image
+        required: true
+      - name: logoAlt
+        label: Event logo description (alt text)
+        type: string
+        required: true
+      - name: teaser
+        label: Short story (shown on the home page)
+        type: text
+        required: true
+      - name: registrationLink
+        label: Registration link
+        type: string
+        required: true
+      - name: willAttendLink
+        label: Will Attend link (the event's geocache page)
+        type: string
+        required: true
+      - name: planYourTripLink
+        label: Plan your trip link
+        type: string
+        required: true
+      - name: body
+        label: Event page content
+        type: rich-text
+
   - name: pages
     label: Pages
     type: collection
@@ -19,18 +284,10 @@ content:
         label: Hero banner (optional)
         type: object
         fields:
-          - name: heading
-            label: Heading
-            type: string
-          - name: subheading
-            label: Subheading
-            type: string
-          - name: buttonText
-            label: Button text
-            type: string
-          - name: buttonLink
-            label: Button link
-            type: string
+          - { name: heading, label: Heading, type: string }
+          - { name: subheading, label: Subheading, type: string }
+          - { name: buttonText, label: Button text, type: string }
+          - { name: buttonLink, label: Button link, type: string }
       - name: body
         label: Content
         type: rich-text
@@ -40,14 +297,198 @@ content:
     type: file
     path: src/content/settings/site.yaml
     fields:
-      - name: siteName
-        label: Site name
-        type: string
+      - { name: siteName, label: Site name, type: string, required: true }
+      - { name: tagline, label: Tagline, type: string, required: true }
+      - {
+          name: contactEmail,
+          label: Contact email,
+          type: string,
+          required: true,
+        }
+      - name: currentCacheMoreYear
+        label: Current Camp CacheMore year
+        type: number
         required: true
-      - name: tagline
-        label: Tagline
-        type: string
-        required: true
-      - name: contactEmail
-        label: Contact email
-        type: string
+        description: The event shown on the home page, in the menu and at /cachemore/. An event starting in this year must exist.
+      - name: announcement
+        label: Announcement bar (above the header)
+        type: object
+        fields:
+          - { name: show, label: Show the announcement bar, type: boolean }
+          - { name: text, label: Text, type: string, required: true }
+          - { name: linkText, label: Link text, type: string }
+          - { name: link, label: Link, type: string }
+      - name: socialLinks
+        label: Social media links
+        type: object
+        list: true
+        fields:
+          - name: network
+            label: Network
+            type: select
+            required: true
+            options:
+              values: [facebook, linkedin, youtube]
+          - { name: link, label: Link, type: string, required: true }
+      - {
+          name: communityGroup,
+          label: Community group link,
+          type: object,
+          fields: *link,
+        }
+
+  - name: navigation
+    label: Menus and footer
+    type: file
+    path: src/content/settings/navigation.yaml
+    fields:
+      - {
+          name: headerButton,
+          label: Header link (top right),
+          type: object,
+          fields: *link,
+        }
+      - name: menus
+        label: Header menus
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Menu name, type: string, required: true }
+          - name: upcomingEvent
+            label: Upcoming event card (leave empty to hide)
+            description: Shows the current Camp CacheMore event before the columns.
+            type: object
+            fields:
+              - { name: eyebrow, label: Small label, type: string }
+              - { name: buttonText, label: Button text, type: string }
+          - name: columns
+            label: Columns
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - name: links
+                label: Links
+                type: object
+                list: true
+                fields:
+                  - { name: text, label: Text, type: string, required: true }
+                  - { name: link, label: Link, type: string, required: true }
+                  - {
+                      name: external,
+                      label: Opens another website (shows an arrow),
+                      type: boolean,
+                    }
+                  - {
+                      name: date,
+                      label: Date (shown under the link),
+                      type: string,
+                    }
+              - name: highlightLink
+                label: Blue link at the bottom
+                type: object
+                fields:
+                  - { name: text, label: Text, type: string }
+                  - { name: link, label: Link, type: string }
+                  - {
+                      name: external,
+                      label: Opens another website (shows an arrow),
+                      type: boolean,
+                    }
+              - name: feature
+                label: Featured image and caption
+                type: object
+                fields:
+                  - {
+                      name: placeholder,
+                      label: Image placeholder label,
+                      type: string,
+                    }
+                  - { name: caption, label: Caption, type: string }
+              - name: button
+                label: Gold button
+                type: object
+                fields:
+                  - { name: text, label: Text, type: string }
+                  - { name: link, label: Link, type: string }
+              - {
+                  name: showSocialLinks,
+                  label: Show social media icons,
+                  type: boolean,
+                }
+              - {
+                  name: showCommunityGroup,
+                  label: Show community group link,
+                  type: boolean,
+                }
+              - { name: note, label: Small note, type: string }
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: columns
+            label: Link columns
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - {
+                  name: links,
+                  label: Links,
+                  type: object,
+                  list: true,
+                  fields: *link,
+                }
+          - name: newsletter
+            label: Newsletter signup
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - {
+                  name: emailLabel,
+                  label: Email field label,
+                  type: string,
+                  required: true,
+                }
+              - {
+                  name: buttonText,
+                  label: Button text,
+                  type: string,
+                  required: true,
+                }
+              - name: signupFormAddress
+                label: Signup form address
+                type: string
+                description: The form address from the newsletter service. Leave empty until there is one; the form stays disabled.
+              - {
+                  name: notConnectedNote,
+                  label: Note shown while the form is disabled,
+                  type: string,
+                  required: true,
+                }
+          - {
+              name: helpHeading,
+              label: Help heading,
+              type: string,
+              required: true,
+            }
+          - {
+              name: followHeading,
+              label: Social media heading,
+              type: string,
+              required: true,
+            }
+          - {
+              name: copyrightNotice,
+              label: Text after the copyright,
+              type: string,
+              required: true,
+            }
+          - {
+              name: legalLinks,
+              label: Legal links,
+              type: object,
+              list: true,
+              fields: *link,
+            }

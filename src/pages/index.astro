@@ -1,9 +1,21 @@
 ---
-import { getEntry } from 'astro:content';
-import PageLayout from '../layouts/PageLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedHero from '../components/home/FeaturedHero.astro';
+import CampCountdown from '../components/home/CampCountdown.astro';
+import ExploreSection from '../components/home/ExploreSection.astro';
+import PartnerSection from '../components/home/PartnerSection.astro';
+import StoriesCarousel from '../components/home/StoriesCarousel.astro';
+import { getCurrentEvent } from '../lib/events';
+import { getHomePage } from '../lib/settings';
 
-const entry = await getEntry('pages', 'home');
-if (!entry) throw new Error('Missing src/content/pages/home.md');
+const home = await getHomePage();
+const event = await getCurrentEvent();
 ---
 
-<PageLayout entry={entry} />
+<BaseLayout title={home.title} description={home.description}>
+  <FeaturedHero featured={home.featured} />
+  <CampCountdown event={event} copy={home.countdown} />
+  <ExploreSection explore={home.explore} logbook={home.logbook} />
+  <PartnerSection partner={home.partner} />
+  <StoriesCarousel stories={home.stories} />
+</BaseLayout>

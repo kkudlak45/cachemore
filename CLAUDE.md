@@ -4,7 +4,7 @@ Context for working in this repo. Sections marked **(proposed)** are not decided
 
 ## What we're building
 
-The website for **CacheMore**, a small local business (3 people) built around **treasure tourism and geocaching**. The business also runs an annual geocaching event, also called **CacheMore**. Each year adds new event content, and past years stay up as an archive.
+The website for **CacheMore**, a small local business (3 people) built around **treasure tourism and geocaching**. The business also runs an annual geocaching event, **Camp CacheMore**. Each year adds new event content, and past years stay up as an archive.
 
 - **Hosting:** GitHub Pages, eventually on a custom domain. The site is fully static, with no backend.
 - **Editors:** Copy must be easy for a mostly non-technical person to change. Keep content separate from code, so fixing a typo or updating a date never means touching a component.
@@ -15,7 +15,8 @@ The website for **CacheMore**, a small local business (3 people) built around **
 
 - **Astro** (static output) with TypeScript in strict mode. Pages ship no JavaScript by default. If something needs interactivity, make it an island, in React if that's useful.
 - **Content collections:** Markdown/MDX and YAML under `src/content/`, with a Zod schema for each collection in `src/content.config.ts`. A bad edit fails the build, and the live site stays as it was.
-- **Styling:** Design tokens are CSS custom properties in `src/styles/tokens.css`. Base styles are in `src/styles/global.css`, and components use scoped `<style>`. No MUI, no CSS framework.
+- **Styling:** Design tokens are CSS custom properties in `src/styles/tokens.css`. Base styles are in `src/styles/global.css`, and components use scoped `<style>`. No MUI, no CSS framework. Fonts (Barlow Condensed for headings, Inter for body) are self-hosted from `@fontsource` packages.
+- **Interactivity:** small vanilla `<script>`s inside the components that need them (header menus, countdown, stories carousel). Reach for a framework island only if something outgrows that.
 - **pnpm** on Node 24 (devcontainer). Prettier with `prettier-plugin-astro`.
 
 ## Commands
@@ -29,25 +30,34 @@ The website for **CacheMore**, a small local business (3 people) built around **
 
 ```
 src/
-  content.config.ts        # collection schemas
+  content.config.ts          # collection schemas
   content/
-    pages/                 # one .md per page (home.md, ...)
-    settings/site.yaml     # site name, tagline, contact info
-  layouts/                 # BaseLayout (html shell), PageLayout (renders a `pages` entry)
-  components/              # Header, Footer, Hero, Button, Container
-  lib/                     # url() for base-path-safe links, getSiteSettings()
-  pages/                   # routes, kept thin: load an entry and hand it to a layout
-  styles/                  # tokens.css, global.css
-public/                    # favicons and other files served as-is
+    home/home.yaml           # every home page section, top to bottom
+    cachemore/*.md           # one Camp CacheMore event per file
+    pages/                   # one .md per standalone page (none yet)
+    settings/site.yaml       # site name, contact email, current event year, announcement bar, social links
+    settings/navigation.yaml # header menus and footer
+  assets/                    # logo; uploads/ holds images added through Pages CMS
+  layouts/                   # BaseLayout (html shell), PageLayout (a `pages` entry), EventLayout (an event)
+  components/                # Header, Footer and shared pieces; home/ holds the home page sections
+  lib/                       # url()/resolveLink() for base-path-safe links, settings and event loaders
+  pages/                     # routes, kept thin: load an entry and hand it to a layout
+  styles/                    # tokens.css, global.css
+public/                      # favicons and other files served as-is
 .github/workflows/deploy.yml
 ```
 
+- The home page was built from the stakeholder's Claude prototype ("CacheMore.com prototype"). Text in `[square brackets]` and photo placeholders are deliberate: they mark where real content goes, so keep them until it arrives.
+- Every file in `src/content/pages/` is published at `/<filename>/` by `src/pages/[...slug].astro`. The folder is empty for now, which makes the build print a harmless "collection is empty" warning.
+- Events: `/cachemore/` shows the event whose `startDate` year matches `currentCacheMoreYear` in `site.yaml`; `/cachemore/<year>/` exists for every event (the archive). The file name doesn't matter.
+- Links in content files: a path starting with `/` is a page on this site and goes through `resolveLink()`; anything else (`https://...`, `#`) is used as-is. `#` means "page not built yet".
+
 Planned additions:
 
-- A `cachemore` collection (`src/content/cachemore/<year>.md`) with routes `/cachemore/` (the current year) and `/cachemore/[year]/` (archive).
+- A `stories` collection to replace the placeholder story cards and menu entries.
 - A `team` collection.
-
-Every file in `src/content/pages/` except `home.md` is published at `/<filename>/` by `src/pages/[...slug].astro`.
+- Site search (the prototype's header had a search button; it was left out until there's search, e.g. Pagefind).
+- A newsletter provider: set `signupFormAddress` in `navigation.yaml` and check that the provider expects an `email` field.
 
 ## Editing UI: Pages CMS
 
@@ -57,7 +67,9 @@ Non-technical editors use [Pages CMS](https://pagescms.org), which edits this re
 - **Whenever a collection's schema in `src/content.config.ts` changes, update `.pages.yml` to match.** That covers adding, renaming or removing fields and adding new collections. Otherwise editors either can't see the field or save files that fail the build.
 - A Markdown body is the special `body` field (`type: rich-text`).
 - Saving through Pages CMS may drop comments from YAML files. Don't put anything important in YAML comments.
-- Images/media are not configured yet. When adding them, make sure saved paths work with the base path (see `url()`).
+- **Images:** Pages CMS uploads to `src/assets/uploads/` and saves paths as `../../assets/uploads/<file>`, relative to the content file, so `astro:assets` processes them and the base path is handled. That prefix only works for content files exactly two folders below `src/` (like `src/content/home/home.yaml`); keep new image-bearing collections at that depth or change `media.output`.
+- A photo slot (`photo: { placeholder, image, alt }`) shows its placeholder until an image is set, and the schema refuses an image without alt text.
+- Optional groups and fields an editor leaves empty may be saved as empty strings or `null`. The schema helpers `optionalText`, `optionalGroup`, `flag` and `list` in `content.config.ts` treat those as "not set"; use them for new optional fields.
 
 ## Deployment
 
@@ -88,4 +100,4 @@ Non-technical editors use [Pages CMS](https://pagescms.org), which edits this re
 
 - The custom domain name.
 - The names and paths of the two legacy sites.
-- Brand: colors, fonts, logo. `tokens.css` holds a placeholder palette (forest green and gold).
+- Brand: colors, fonts and the logo come from the prototype (navy, blue, gold; Barlow Condensed and Inter). Two text colors were nudged darker or lighter than the prototype to meet contrast: `--color-rust` and `--color-gold-on-blue`. Confirm with the stakeholder.

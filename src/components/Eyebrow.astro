@@ -1,0 +1,41 @@
+---
+interface Props {
+  tone?: 'rust' | 'gold' | 'gold-on-blue' | 'muted';
+  size?: 'sm' | 'md';
+}
+
+const { tone = 'rust', size = 'md' } = Astro.props;
+---
+
+<p class:list={['eyebrow', tone, size]}>
+  <slot />
+</p>
+
+<style>
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .md {
+    font-size: var(--text-base);
+  }
+  .sm {
+    font-size: var(--text-sm);
+  }
+  .rust {
+    color: var(--color-rust);
+  }
+  .gold {
+    color: var(--color-gold);
+  }
+  .gold-on-blue {
+    color: var(--color-gold-on-blue);
+  }
+  .muted {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -31,11 +31,14 @@ const pageTitle =
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <Header siteName={site.siteName} />
-    <main>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
       <slot />
     </main>
-    <Footer siteName={site.siteName} contactEmail={site.contactEmail} />
+    <Footer />
   </body>
 </html>
 
@@ -47,5 +50,20 @@ const pageTitle =
   }
   main {
     flex: 1;
+  }
+  .skip-link {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 100;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
   }
 </style>

@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Container from '../components/Container.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { formatDateRange, type CacheMoreEvent } from '../lib/events';
+
+interface Props {
+  event: CacheMoreEvent;
+  registerButtonText: string;
+}
+
+const { event, registerButtonText } = Astro.props;
+const {
+  title,
+  description,
+  logo,
+  logoAlt,
+  startDate,
+  endDate,
+  location,
+  teaser,
+} = event.data;
+const { Content } = await render(event);
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="intro">
+    <Container>
+      <div class="layout">
+        <Image
+          src={logo}
+          alt={logoAlt}
+          width={240}
+          height={240}
+          densities={[1, 2]}
+          class="logo"
+        />
+        <div class="details">
+          <Eyebrow>
+            {formatDateRange(startDate, endDate)} · {location}
+          </Eyebrow>
+          <h1>{title}</h1>
+          <p>{teaser}</p>
+          <Button href={event.data.registrationLink}>
+            {registerButtonText}
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+  <Container>
+    <article class="prose">
+      <Content />
+    </article>
+  </Container>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: var(--space-8);
+    background: var(--color-mist);
+  }
+  .layout {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 3.5rem);
+  }
+  .layout :global(.logo) {
+    width: clamp(10rem, 22vw, 15rem);
+    height: auto;
+    flex-shrink: 0;
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  h1 {
+    margin: 0;
+    font-size: var(--text-display);
+  }
+  .details p {
+    margin: 0;
+    max-width: 35rem;
+    font-size: var(--text-lg);
+    color: var(--color-text);
+  }
+  article {
+    padding-block: var(--space-7);
+  }
+  @media (max-width: 47.99rem) {
+    .layout {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

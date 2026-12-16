@@ -1,0 +1,150 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Eyebrow from '../Eyebrow.astro';
+
+interface Props {
+  logbook: CollectionEntry<'home'>['data']['logbook'];
+}
+
+const { logbook } = Astro.props;
+const copies = [false, true];
+---
+
+<aside class="logbook" aria-label={logbook.statLabel}>
+  <Eyebrow tone="gold" size="sm">
+    {logbook.statLabel}
+  </Eyebrow>
+  <p class="stat">{logbook.statNumber}</p>
+  <p class="caption">{logbook.statCaption}</p>
+  <Eyebrow tone="gold" size="sm">
+    {logbook.heading}
+  </Eyebrow>
+  <div class="window" role="region" tabindex="0" aria-label={logbook.heading}>
+    <div class="track">
+      {copies.map((isCopy) => (
+        <ul
+          role="list"
+          class:list={['entries', { copy: isCopy }]}
+          aria-hidden={isCopy ? 'true' : undefined}
+        >
+          {logbook.entries.map((entry) => (
+            <li>
+              <figure>
+                <svg
+                  width="22"
+                  height="16"
+                  viewBox="0 0 22 16"
+                  aria-hidden="true"
+                >
+                  <path d="M0 16V9.5C0 4 2.6 1 7.8 0l.9 2.3C6 3.1 4.8 4.9 4.7 7.4H8.5V16H0zm12.6 0V9.5c0-5.5 2.6-8.5 7.8-9.5l.9 2.3c-2.7.8-3.9 2.6-4 5.1h3.8V16h-8.5z" />
+                </svg>
+                <blockquote>{entry.quote}</blockquote>
+                <figcaption>
+                  {entry.cacher} · {entry.geoTour}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</aside>
+
+<style>
+  .logbook {
+    display: flex;
+    flex-direction: column;
+    height: 40rem;
+    padding: 1.75rem var(--space-5) 0;
+    border-radius: 1.125rem;
+    background: var(--color-navy);
+    color: var(--color-on-dark);
+    overflow: hidden;
+  }
+  .stat {
+    margin: 6px 0 2px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-stat);
+    line-height: 1;
+  }
+  .caption {
+    margin: 0 0 1.375rem;
+    font-size: var(--text-sm);
+    color: var(--color-on-dark-soft);
+  }
+  .window {
+    position: relative;
+    flex-grow: 1;
+    margin-top: var(--space-3);
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .window::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 5rem;
+    background: linear-gradient(180deg, transparent, var(--color-navy));
+    pointer-events: none;
+  }
+  .track {
+    display: flex;
+    flex-direction: column;
+    animation: scroll-feed 30s linear infinite;
+  }
+  .window:hover .track,
+  .window:focus-within .track {
+    animation-play-state: paused;
+  }
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0 0 var(--space-3);
+    list-style: none;
+  }
+  figure {
+    margin: 0;
+    padding: var(--space-4) 1.125rem 0.875rem;
+    border-radius: var(--radius);
+    background: var(--color-bg);
+  }
+  svg {
+    display: block;
+    margin-bottom: 6px;
+    fill: var(--color-gold);
+  }
+  blockquote {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+  figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+  @keyframes scroll-feed {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .window {
+      overflow-y: auto;
+    }
+    .copy {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .logbook {
+      height: 32rem;
+    }
+  }
+</style>

@@ -1,40 +1,340 @@
 ---
-import Container from './Container.astro';
-import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import AnnouncementBar from './AnnouncementBar.astro';
+import Icon from './Icon.astro';
+import NavPanel from './NavPanel.astro';
+import logo from '../assets/logo.png';
+import { getCurrentEvent } from '../lib/events';
+import { getNavigation, getSiteSettings } from '../lib/settings';
+import { resolveLink, url } from '../lib/url';
 
-interface Props {
-  siteName: string;
-}
-
-const { siteName } = Astro.props;
+const { siteName } = await getSiteSettings();
+const { menus, headerButton } = await getNavigation();
+const event = await getCurrentEvent();
 ---
 
-<header>
-  <Container>
-    <nav aria-label="Main">
-      <a class="brand" href={url('/')}>
-        {siteName}
+<div class="site-header" data-site-header>
+  <AnnouncementBar />
+  <header class="bar">
+    <a class="logo" href={url('/')} aria-label={`${siteName} home`}>
+      <Image src={logo} alt="" width={224} densities={[1, 2]} loading="eager" />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-menu-toggle
+    >
+      <span class="open-icon">
+        <Icon name="menu" size={26} />
+      </span>
+      <span class="close-icon">
+        <Icon name="close" size={26} />
+      </span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <div class="nav-area" id="site-nav">
+      <nav aria-label="Main">
+        <ul role="list">
+          {menus.map((menu, index) => (
+            <li>
+              <button
+                class="menu-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls={`menu-panel-${index}`}
+                data-menu-button
+              >
+                {menu.label}
+                <Icon name="chevron-down" size={22} />
+              </button>
+              <div
+                class="panel"
+                id={`menu-panel-${index}`}
+                hidden
+                data-menu-panel
+              >
+                <div class="panel-inner">
+                  <NavPanel menu={menu} event={event} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="header-link" href={resolveLink(headerButton.link)}>
+        {headerButton.text}
       </a>
-    </nav>
-  </Container>
-</header>
+    </div>
+  </header>
+</div>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const buttons = [
+    ...(header?.querySelectorAll<HTMLButtonElement>('[data-menu-button]') ??
+      []),
+  ];
+  const desktop = window.matchMedia('(min-width: 64rem) and (hover: hover)');
+  let closeTimer: number | undefined;
+  let openedByHover: HTMLButtonElement | undefined;
+
+  const panelFor = (button: HTMLButtonElement) =>
+    document.getElementById(button.getAttribute('aria-controls') ?? '');
+
+  function setOpen(button: HTMLButtonElement, open: boolean) {
+    button.setAttribute('aria-expanded', String(open));
+    const panel = panelFor(button);
+    if (panel) panel.hidden = !open;
+  }
+
+  function openMenu(target: HTMLButtonElement) {
+    window.clearTimeout(closeTimer);
+    buttons.forEach((button) => setOpen(button, button === target));
+  }
+
+  function closeMenus() {
+    buttons.forEach((button) => setOpen(button, false));
+  }
+
+  function setDrawerOpen(open: boolean) {
+    toggle?.setAttribute('aria-expanded', String(open));
+    if (open && header) {
+      const bottom = header.getBoundingClientRect().bottom;
+      header.style.setProperty('--drawer-top', `${bottom}px`);
+    }
+    header?.toggleAttribute('data-drawer-open', open);
+    if (!open) closeMenus();
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      // Hovering already opened this menu; the click that follows shouldn't close it.
+      if (openedByHover === button) {
+        openedByHover = undefined;
+        return;
+      }
+      if (button.getAttribute('aria-expanded') === 'true')
+        setOpen(button, false);
+      else openMenu(button);
+    });
+    button.addEventListener('mouseenter', () => {
+      if (!desktop.matches || button.getAttribute('aria-expanded') === 'true')
+        return;
+      openMenu(button);
+      openedByHover = button;
+    });
+    button.addEventListener('mouseleave', () => {
+      openedByHover = undefined;
+    });
+  });
+
+  header?.addEventListener('mouseleave', () => {
+    if (desktop.matches) closeTimer = window.setTimeout(closeMenus, 250);
+  });
+  header?.addEventListener('mouseenter', () => window.clearTimeout(closeTimer));
+
+  toggle?.addEventListener('click', () => {
+    setDrawerOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = buttons.find(
+      (button) => button.getAttribute('aria-expanded') === 'true',
+    );
+    if (open) {
+      setOpen(open, false);
+      open.focus();
+    } else if (toggle?.getAttribute('aria-expanded') === 'true') {
+      setDrawerOpen(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (header && !header.contains(event.target as Node)) {
+      closeMenus();
+      setDrawerOpen(false);
+    }
+  });
+
+  desktop.addEventListener('change', () => setDrawerOpen(false));
+</script>
 
 <style>
-  header {
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
-  nav {
+  .bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-6);
+    height: var(--header-height);
+    padding-inline: var(--page-gutter);
+    background: var(--color-blue);
+    color: var(--color-on-dark);
+  }
+  .logo {
+    justify-self: start;
+    display: block;
+  }
+  .logo img {
+    display: block;
+    width: 224px;
+    height: auto;
+  }
+  .nav-area {
+    display: contents;
+  }
+  nav ul {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .menu-button {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block: var(--space-3);
-  }
-  .brand {
+    gap: var(--space-1);
+    height: var(--header-height);
+    padding: 0 clamp(0.5rem, -1.5rem + 3vw, 1.25rem);
+    border: none;
+    border-block: 4px solid transparent;
+    background: none;
+    color: var(--color-on-dark);
     font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    font-weight: 700;
-    color: var(--color-primary);
-    text-decoration: none;
+    font-weight: 800;
+    font-size: var(--text-xl);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .menu-button :global(.icon) {
+    display: none;
+    transition: transform 0.2s;
+  }
+  .menu-button[aria-expanded='true'] {
+    border-bottom-color: var(--color-orange);
+  }
+  .panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-panel);
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel-inner {
+    max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+    margin-inline: auto;
+    padding: 2.25rem var(--page-gutter) 2.75rem;
+  }
+  .header-link {
+    justify-self: end;
+    padding: var(--space-3) var(--space-1);
+    color: var(--color-on-dark);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .header-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 63.99rem) {
+    .bar {
+      grid-template-columns: 1fr auto;
+      height: 4.25rem;
+    }
+    .logo img {
+      width: 180px;
+    }
+    .menu-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid rgb(255 255 255 / 0.6);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--color-on-dark);
+      cursor: pointer;
+    }
+    .close-icon,
+    [data-drawer-open] .open-icon {
+      display: none;
+    }
+    [data-drawer-open] .close-icon {
+      display: contents;
+    }
+    .open-icon {
+      display: contents;
+    }
+    .nav-area {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100dvh - var(--drawer-top, 6.75rem));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--color-blue);
+      box-shadow: var(--shadow-panel);
+      padding-bottom: var(--space-5);
+    }
+    [data-drawer-open] .nav-area {
+      display: block;
+    }
+    nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    nav li {
+      border-bottom: 1px solid rgb(255 255 255 / 0.15);
+    }
+    .menu-button {
+      justify-content: space-between;
+      width: 100%;
+      height: auto;
+      padding: var(--space-4) var(--page-gutter);
+      border: none;
+    }
+    .menu-button :global(.icon) {
+      display: block;
+    }
+    .menu-button[aria-expanded='true'] :global(.icon) {
+      transform: rotate(180deg);
+    }
+    .panel {
+      position: static;
+      box-shadow: none;
+    }
+    .panel-inner {
+      padding-block: var(--space-6);
+    }
+    .header-link {
+      display: inline-block;
+      margin: var(--space-4) var(--page-gutter) 0;
+    }
   }
 </style>

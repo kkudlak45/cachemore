@@ -1,0 +1,187 @@
+# The header menus and footer links.
+# Links to pages on this site start with a slash, like /cachemore/.
+# '#' is a placeholder for a page that doesn't exist yet.
+headerButton:
+  text: Partner with us
+  link: '#'
+
+menus:
+  - label: Projects
+    columns:
+      - heading: Explore
+        links:
+          - text: GeoTours
+            link: '#'
+          - text: Adventures
+            link: '#'
+        highlightLink:
+          text: All Projects
+          link: '#'
+      - heading: What's new?
+        feature:
+          placeholder: Coin image
+          caption: '[Project description]'
+      - heading: Get a passport
+        links:
+          - text: '[GeoTour 1] Passport'
+            link: '#'
+          - text: '[GeoTour 2] Passport'
+            link: '#'
+          - text: View all passports
+            link: '#'
+
+  - label: Events
+    upcomingEvent:
+      eyebrow: Upcoming event
+      buttonText: Log your Will Attend
+    columns:
+      - heading: Plan your trip
+        links:
+          - text: Schedule
+            link: '#'
+          - text: Registration
+            link: '#'
+          - text: Travel & Lodging
+            link: '#'
+          - text: FAQs
+            link: '#'
+        highlightLink:
+          text: Explore previous events
+          link: '#'
+      - heading: Camp activities
+        links:
+          - text: CacheMore Boot Camp
+            link: '#'
+          - text: Trading Card Track Down
+            link: '#'
+          - text: The Legend of Camp CacheMore
+            link: '#'
+
+  - label: Stories
+    columns:
+      - heading: Collections
+        links:
+          - text: Events
+            link: '#'
+          - text: GeoTours
+            link: '#'
+          - text: Guides
+            link: '#'
+          - text: Announcements
+            link: '#'
+        highlightLink:
+          text: View all stories
+          link: '#'
+      - heading: Featured
+        feature:
+          placeholder: Story image
+          caption: '[Newest story title]'
+      - heading: Recent stories
+        links:
+          - text: '[Story title 1]'
+            link: '#'
+            date: '[Month Day, Year]'
+          - text: '[Story title 2]'
+            link: '#'
+            date: '[Month Day, Year]'
+          - text: '[Story title 3]'
+            link: '#'
+            date: '[Month Day, Year]'
+          - text: '[Story title 4]'
+            link: '#'
+            date: '[Month Day, Year]'
+          - text: '[Story title 5]'
+            link: '#'
+            date: '[Month Day, Year]'
+
+  - label: Shop
+    columns:
+      - heading: Shop
+        links:
+          - text: Geocoins
+            link: '#'
+            external: true
+          - text: Pathtags
+            link: '#'
+            external: true
+          - text: Shirts
+            link: '#'
+            external: true
+        highlightLink:
+          text: Shop All
+          link: '#'
+          external: true
+        button:
+          text: Friends of CacheMore
+          link: '#'
+      - heading: Upcoming event
+        links:
+          - text: Camp CacheMore 2027 Registration
+            link: '#'
+            external: true
+
+  - label: About
+    columns:
+      - heading: Company
+        links:
+          - text: What we do
+            link: '#'
+          - text: Treasure Tourism
+            link: '#'
+          - text: CacheMore Cares
+            link: '#'
+          - text: Meet the Team
+            link: '#'
+          - text: Media
+            link: '#'
+      - heading: Partner
+        links:
+          - text: Partner with us
+            link: '#'
+          - text: 2026 Impact Report
+            link: '#'
+      - heading: Follow
+        showSocialLinks: true
+        showCommunityGroup: true
+        note: '[Podcast coming soon]'
+
+footer:
+  columns:
+    - heading: About CacheMore
+      links:
+        - text: What we do
+          link: '#'
+        - text: Treasure Tourism
+          link: '#'
+        - text: Meet the Team
+          link: '#'
+        - text: CacheMore Cares
+          link: '#'
+        - text: Media
+          link: '#'
+    - heading: Work with us
+      links:
+        - text: Partner with us
+          link: '#'
+        - text: Sponsor
+          link: '#'
+        - text: 2026 Impact Report
+          link: '#'
+  newsletter:
+    heading: Never miss a beat
+    text: Subscribe to the CacheMore newsletter to be the first to know about upcoming projects and events!
+    emailLabel: Email address
+    buttonText: Subscribe
+    # The form's address from the newsletter service (Mailchimp, Buttondown, ...). Leave empty until there is one.
+    signupFormAddress: ''
+    notConnectedNote: '[Newsletter signup coming soon]'
+  helpHeading: Need some help?
+  followHeading: Follow the adventure
+  copyrightNotice: All rights reserved.
+  legalLinks:
+    - text: Refund policy
+      link: '#'
+    - text: Privacy policy
+      link: '#'
+    - text: Terms of service
+      link: '#'

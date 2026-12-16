@@ -1,0 +1,10 @@
+---
+import EventLayout from '../../layouts/EventLayout.astro';
+import { getCurrentEvent } from '../../lib/events';
+import { getHomePage } from '../../lib/settings';
+
+const event = await getCurrentEvent();
+const { countdown } = await getHomePage();
+---
+
+<EventLayout event={event} registerButtonText={countdown.registerButtonText} />

@@ -1,0 +1,118 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Container from '../Container.astro';
+import Icon from '../Icon.astro';
+import PhotoSlot from '../PhotoSlot.astro';
+import LogbookFeed from './LogbookFeed.astro';
+import { resolveLink } from '../../lib/url';
+
+interface Props {
+  explore: CollectionEntry<'home'>['data']['explore'];
+  logbook: CollectionEntry<'home'>['data']['logbook'];
+}
+
+const { explore, logbook } = Astro.props;
+---
+
+<section class="explore" aria-labelledby="explore-heading">
+  <Container width="wide">
+    <div class="layout">
+      <div class="main">
+        <h2 id="explore-heading">{explore.heading}</h2>
+        <p class="intro">{explore.intro}</p>
+        <div class="cards">
+          {explore.cards.map((card) => (
+            <a class="card" href={resolveLink(card.link)}>
+              <PhotoSlot
+                photo={card.photo}
+                sizes="(min-width: 64rem) 400px, (min-width: 40rem) 50vw, 100vw"
+                class="card-photo"
+              />
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+              <span class="more">
+                {card.linkText}
+                <Icon name="arrow-right" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <LogbookFeed logbook={logbook} />
+    </div>
+  </Container>
+</section>
+
+<style>
+  .explore {
+    padding-block: var(--space-8);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23.75rem;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-display);
+  }
+  .intro {
+    margin: 0 0 var(--space-3);
+    max-width: 38.75rem;
+    font-size: var(--text-lg);
+    color: var(--color-text);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.75rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+    transition: transform 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card :global(.card-photo) {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-sm);
+  }
+  h3 {
+    margin: 0 var(--space-2);
+    font-size: var(--text-card-title);
+  }
+  .card p {
+    margin: 0 var(--space-2);
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: var(--space-1) var(--space-2) 0;
+    font-weight: 700;
+    color: var(--color-blue);
+  }
+  .card:hover .more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 63.99rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

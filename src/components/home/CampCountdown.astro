@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import Container from '../Container.astro';
+import Eyebrow from '../Eyebrow.astro';
+import Countdown from './Countdown.astro';
+import { formatDateRange, type CacheMoreEvent } from '../../lib/events';
+
+interface Props {
+  event: CacheMoreEvent;
+  copy: CollectionEntry<'home'>['data']['countdown'];
+}
+
+const { event, copy } = Astro.props;
+const {
+  title,
+  logo,
+  logoAlt,
+  startDate,
+  endDate,
+  location,
+  teaser,
+  countdownTo,
+} = event.data;
+---
+
+<section class="camp" aria-label={title}>
+  <Container>
+    <div class="layout">
+      <Image
+        src={logo}
+        alt={logoAlt}
+        width={320}
+        height={320}
+        densities={[1, 2]}
+        class="logo"
+      />
+      <div class="details">
+        <Eyebrow>
+          {formatDateRange(startDate, endDate)} · {location}
+        </Eyebrow>
+        <h2>{copy.heading}</h2>
+        <p>{teaser}</p>
+        <Countdown to={countdownTo} label={`Time until ${title}`} />
+        <div class="actions">
+          <Button href={event.data.registrationLink}>
+            {copy.registerButtonText}
+          </Button>
+          <Button href={event.data.planYourTripLink} variant="outline">
+            {copy.planYourTripButtonText}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .camp {
+    padding-block: var(--space-8);
+    background: var(--color-mist);
+  }
+  .layout {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+  }
+  .layout :global(.logo) {
+    width: clamp(12rem, 28vw, 20rem);
+    height: auto;
+    flex-shrink: 0;
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.125rem;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-display);
+  }
+  p {
+    margin: 0;
+    max-width: 35rem;
+    font-size: var(--text-lg);
+    line-height: var(--leading);
+    color: var(--color-text);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: var(--space-2);
+  }
+  @media (max-width: 47.99rem) {
+    .layout {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+# The home page, section by section from top to bottom.
+# Text in [square brackets] is a placeholder waiting for real content.
+# A photo shows its placeholder label until an image (with alt text) is added.
+title: CacheMore
+description: CacheMore creates GeoTours, Adventures, and the annual Camp CacheMore event, sending geocachers to explore parks, small towns, and local businesses.
+
+featured:
+  heading: Lumber Heritage Region GeoTour
+  text: Discover what makes central Pennsylvania so unique as you explore the history and heritage of lumber!
+  buttonText: Learn more
+  buttonLink: '#'
+  photo:
+    placeholder: Hero photo (full width)
+
+countdown:
+  heading: The countdown is on
+  registerButtonText: Register now
+  planYourTripButtonText: Plan your trip
+
+explore:
+  heading: Explore your next adventure
+  intro: From self-guided GeoTours to story-driven Adventures, every CacheMore project is built to get you out of the house and into somewhere new. Pick a destination, load up your GPS, and start exploring.
+  cards:
+    - title: GeoTours
+      text: Themed trails of geocaches that lead you through a region's history, landmarks, and hidden gems. Collect every codeword in your passport to earn a one-of-a-kind geocoin.
+      linkText: Find a GeoTour
+      link: '#'
+      photo:
+        placeholder: GeoTour photo
+    - title: Adventures
+      text: Explore local businesses, museums, and parks packed with puzzles and surprises. Complete the full adventure to earn a special prize.
+      linkText: Find an Adventure
+      link: '#'
+      photo:
+        placeholder: Adventure photo
+
+logbook:
+  statLabel: Geocaches found
+  statNumber: '[00,000]'
+  statCaption: on CacheMore GeoTours and Adventures
+  heading: From the logbook
+  entries:
+    - quote: '[Favorite log entry from a cacher]'
+      cacher: '[Cacher name]'
+      geoTour: '[GeoTour name]'
+    - quote: '[Favorite log entry from a cacher]'
+      cacher: '[Cacher name]'
+      geoTour: '[GeoTour name]'
+    - quote: '[Favorite log entry from a cacher]'
+      cacher: '[Cacher name]'
+      geoTour: '[GeoTour name]'
+    - quote: '[Favorite log entry from a cacher]'
+      cacher: '[Cacher name]'
+      geoTour: '[GeoTour name]'
+    - quote: '[Favorite log entry from a cacher]'
+      cacher: '[Cacher name]'
+      geoTour: '[GeoTour name]'
+    - quote: '[Favorite log entry from a cacher]'
+      cacher: '[Cacher name]'
+      geoTour: '[GeoTour name]'
+
+partner:
+  eyebrow: For destinations and partners
+  heading: Bring a GeoTour to your neck of the woods
+  text: Treasure Tourism turns your destination into a game worth traveling for. We design, build, and promote a custom GeoTour that sends geocachers to your parks, small towns, and local businesses, then show you the impact it creates.
+  primaryButton:
+    text: Partner with us
+    link: '#'
+  secondaryButton:
+    text: 2026 Impact Report
+    link: '#'
+  photo:
+    placeholder: Partner photo
+
+stories:
+  eyebrow: Stories
+  heading: Latest from the trail
+  viewAllText: View all stories
+  viewAllLink: '#'
+  items:
+    - collection: '[Collection]'
+      title: '[Story title 1]'
+      date: '[Month Day, Year]'
+      link: '#'
+      photo:
+        placeholder: Story photo
+    - collection: '[Collection]'
+      title: '[Story title 2]'
+      date: '[Month Day, Year]'
+      link: '#'
+      photo:
+        placeholder: Story photo
+    - collection: '[Collection]'
+      title: '[Story title 3]'
+      date: '[Month Day, Year]'
+      link: '#'
+      photo:
+        placeholder: Story photo
+    - collection: '[Collection]'
+      title: '[Story title 4]'
+      date: '[Month Day, Year]'
+      link: '#'
+      photo:
+        placeholder: Story photo
+    - collection: '[Collection]'
+      title: '[Story title 5]'
+      date: '[Month Day, Year]'
+      link: '#'
+      photo:
+        placeholder: Story photo
+    - collection: '[Collection]'
+      title: '[Story title 6]'
+      date: '[Month Day, Year]'
+      link: '#'
+      photo:
+        placeholder: Story photo

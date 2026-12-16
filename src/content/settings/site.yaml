@@ -1,4 +1,26 @@
 # Site-wide settings. Safe to edit: change the text after the colon.
 siteName: CacheMore
 tagline: Treasure tourism and geocaching adventures
-# contactEmail: hello@example.com
+contactEmail: info@cachemore.com
+
+# The year of the Camp CacheMore event shown on the home page and at /cachemore/.
+currentCacheMoreYear: 2027
+
+# The thin bar above the header. Set show to false to hide it.
+announcement:
+  show: true
+  text: Registration for Camp CacheMore is now live!
+  linkText: Register now
+  link: '#'
+
+socialLinks:
+  - network: facebook
+    link: '#'
+  - network: linkedin
+    link: '#'
+  - network: youtube
+    link: '#'
+
+communityGroup:
+  text: Join our Community Group
+  link: '#'

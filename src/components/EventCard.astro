@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+import { formatDateRangeWithoutYear, type CacheMoreEvent } from '../lib/events';
+
+interface Props {
+  event: CacheMoreEvent;
+  eyebrow: string;
+  buttonText: string;
+}
+
+const { event, eyebrow, buttonText } = Astro.props;
+const { title, logo, logoAlt, startDate, endDate, location, willAttendLink } =
+  event.data;
+---
+
+<div class="event-card">
+  <Image
+    src={logo}
+    alt={logoAlt}
+    width={150}
+    height={150}
+    densities={[1, 2]}
+    class="logo"
+  />
+  <div class="details">
+    <Eyebrow size="sm">{eyebrow}</Eyebrow>
+    <p class="title">{title}</p>
+    <p class="when">
+      {formatDateRangeWithoutYear(startDate, endDate)} · {location}
+    </p>
+    <Button href={willAttendLink} size="md">
+      {buttonText}
+    </Button>
+  </div>
+</div>
+
+<style>
+  .event-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    background: var(--color-mist-light);
+  }
+  .logo {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+  }
+  .details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.625rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .when {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  @media (max-width: 30rem) {
+    .event-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .logo {
+      width: 110px;
+      height: 110px;
+    }
+  }
+</style>

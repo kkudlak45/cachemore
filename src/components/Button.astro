@@ -1,31 +1,60 @@
 ---
+import Icon from './Icon.astro';
+import { resolveLink } from '../lib/url';
+
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'outline' | 'outline-light';
+  size?: 'md' | 'lg';
+  arrow?: boolean;
 }
 
-const { href, variant = 'primary' } = Astro.props;
+const { href, variant = 'primary', size = 'lg', arrow = false } = Astro.props;
 ---
 
-<a class:list={['button', variant]} href={href}>
+<a class:list={['button', variant, size]} href={resolveLink(href)}>
   <slot />
+  {arrow && <Icon name="arrow-right" />}
 </a>
 
 <style>
   .button {
-    display: inline-block;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius);
-    font-weight: 600;
-    text-decoration: none;
-    border: 2px solid var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-pill);
+    border: 2px solid transparent;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: var(--tracking-button);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: filter 0.15s;
+  }
+  .button:hover {
+    filter: brightness(1.06);
+  }
+  .lg {
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    font-size: var(--text-xl);
+  }
+  .md {
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    font-size: var(--text-base);
   }
   .primary {
-    background: var(--color-primary);
-    color: var(--color-primary-contrast);
+    background: var(--color-gold);
+    color: var(--color-ink);
   }
-  .secondary {
-    background: transparent;
-    color: var(--color-primary);
+  .outline {
+    border-color: var(--color-navy);
+    color: var(--color-navy);
+  }
+  .outline-light {
+    border-color: var(--color-on-dark);
+    color: var(--color-on-dark);
   }
 </style>

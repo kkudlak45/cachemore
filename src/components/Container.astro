@@ -1,14 +1,25 @@
 ---
+interface Props {
+  width?: 'default' | 'wide';
+}
+
+const { width = 'default' } = Astro.props;
 ---
 
-<div class="container">
+<div class:list={['container', width]}>
   <slot />
 </div>
 
 <style>
   .container {
-    max-width: var(--page-width);
+    width: 100%;
     margin-inline: auto;
-    padding-inline: var(--space-4);
+    padding-inline: var(--page-gutter);
+  }
+  .default {
+    max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  }
+  .wide {
+    max-width: calc(var(--page-width-wide) + 2 * var(--page-gutter));
   }
 </style>

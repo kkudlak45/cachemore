@@ -1,0 +1,89 @@
+---
+interface Props {
+  to: string;
+  label: string;
+}
+
+const { to, label } = Astro.props;
+const units = ['Days', 'Hours', 'Minutes', 'Seconds'];
+---
+
+<div class="countdown" role="timer" aria-label={label} data-countdown={to}>
+  {units.map((unit) => (
+    <div class="unit">
+      <span class="value" data-unit={unit.toLowerCase()}>
+        --
+      </span>
+      <span class="label">{unit}</span>
+    </div>
+  ))}
+</div>
+
+<script>
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  document
+    .querySelectorAll<HTMLElement>('[data-countdown]')
+    .forEach((countdown) => {
+      const target = new Date(countdown.dataset.countdown ?? '').getTime();
+      const field = (unit: string) =>
+        countdown.querySelector<HTMLElement>(`[data-unit="${unit}"]`)!;
+      const fields = {
+        days: field('days'),
+        hours: field('hours'),
+        minutes: field('minutes'),
+        seconds: field('seconds'),
+      };
+
+      function tick() {
+        let seconds = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        const days = Math.floor(seconds / 86400);
+        seconds -= days * 86400;
+        const hours = Math.floor(seconds / 3600);
+        seconds -= hours * 3600;
+        const minutes = Math.floor(seconds / 60);
+        seconds -= minutes * 60;
+        fields.days.textContent = String(days);
+        fields.hours.textContent = pad(hours);
+        fields.minutes.textContent = pad(minutes);
+        fields.seconds.textContent = pad(seconds);
+      }
+
+      tick();
+      window.setInterval(tick, 1000);
+    });
+</script>
+
+<style>
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 7rem));
+    gap: clamp(0.5rem, 2vw, 0.875rem);
+  }
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    background: var(--color-navy);
+  }
+  .value {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold);
+  }
+  .label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-on-dark-soft);
+  }
+</style>

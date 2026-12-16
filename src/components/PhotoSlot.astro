@@ -1,0 +1,70 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  photo: { placeholder: string; image?: ImageMetadata; alt?: string };
+  tone?: 'light' | 'strong' | 'dark';
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const {
+  photo,
+  tone = 'light',
+  sizes = '(min-width: 70rem) 33vw, 100vw',
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+
+const widths = photo.image
+  ? [480, 800, 1200, 1600, 2400, photo.image.width].filter(
+      (width) => width <= photo.image!.width,
+    )
+  : [];
+---
+
+{photo.image ? (
+  <Image
+    class:list={['photo', className]}
+    src={photo.image}
+    alt={photo.alt ?? ''}
+    widths={[...new Set(widths)]}
+    sizes={sizes}
+    loading={loading}
+  />
+) : (
+  <div class:list={['photo', 'placeholder', tone, className]}>
+    <span>{photo.placeholder}</span>
+  </div>
+)}
+
+<style>
+  .photo {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    text-align: center;
+    font-size: var(--text-xs);
+  }
+  .light {
+    background: var(--color-placeholder);
+    color: var(--color-placeholder-text);
+  }
+  .strong {
+    background: var(--color-placeholder-strong);
+    color: var(--color-placeholder-text);
+  }
+  .dark {
+    background: var(--color-photo-on-dark);
+    color: var(--color-on-dark-soft);
+    font-size: var(--text-sm);
+  }
+</style>

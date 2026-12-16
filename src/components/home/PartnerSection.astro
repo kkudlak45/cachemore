@@ -1,0 +1,82 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from '../Button.astro';
+import Eyebrow from '../Eyebrow.astro';
+import PhotoSlot from '../PhotoSlot.astro';
+
+interface Props {
+  partner: CollectionEntry<'home'>['data']['partner'];
+}
+
+const { partner } = Astro.props;
+---
+
+<section class="partner" aria-labelledby="partner-heading">
+  <div class="text">
+    <Eyebrow tone="gold-on-blue">{partner.eyebrow}</Eyebrow>
+    <h2 id="partner-heading">{partner.heading}</h2>
+    <p>{partner.text}</p>
+    <div class="actions">
+      <Button href={partner.primaryButton.link}>
+        {partner.primaryButton.text}
+      </Button>
+      <Button href={partner.secondaryButton.link} variant="outline-light">
+        {partner.secondaryButton.text}
+      </Button>
+    </div>
+  </div>
+  <PhotoSlot
+    photo={partner.photo}
+    tone="dark"
+    sizes="(min-width: 56rem) 50vw, 100vw"
+    class="partner-photo"
+  />
+</section>
+
+<style>
+  .partner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 32.5rem;
+    background: var(--color-blue);
+    color: var(--color-on-dark);
+  }
+  .text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: var(--space-8) clamp(1.5rem, 4vw, 4rem) var(--space-8)
+      max(var(--page-gutter), calc(50vw - 35rem));
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--text-display);
+    color: var(--color-on-dark);
+  }
+  p {
+    margin: 0;
+    max-width: 32.5rem;
+    font-size: var(--text-lg);
+    color: var(--color-on-dark-soft);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: var(--space-3);
+  }
+  .partner :global(.partner-photo) {
+    height: 100%;
+    min-height: 20rem;
+  }
+  @media (max-width: 55.99rem) {
+    .partner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .text {
+      padding-inline: var(--page-gutter);
+    }
+  }
+</style>
