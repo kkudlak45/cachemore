@@ -4,6 +4,8 @@ import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Container from '../components/Container.astro';
+import EventFooter from '../components/EventFooter.astro';
+import Footer from '../components/Footer.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import { formatDateRange, type CacheMoreEvent } from '../lib/events';
 
@@ -22,6 +24,7 @@ const {
   endDate,
   location,
   teaser,
+  footer,
 } = event.data;
 const { Content } = await render(event);
 ---
@@ -56,6 +59,11 @@ const { Content } = await render(event);
       <Content />
     </article>
   </Container>
+  {footer ? (
+    <EventFooter slot="footer" event={event} footer={footer} />
+  ) : (
+    <Footer slot="footer" />
+  )}
 </BaseLayout>
 
 <style>

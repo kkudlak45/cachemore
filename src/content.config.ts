@@ -143,7 +143,9 @@ const cachemore = defineCollection({
         description: z.string(),
         startDate: z.coerce.date(),
         endDate: z.coerce.date(),
-        countdownTo: z.iso.datetime({ offset: true }),
+        countdownTo: optionalText.pipe(
+          z.iso.datetime({ offset: true }).optional(),
+        ),
         location: z.string(),
         logo: image(),
         logoAlt: z.string(),
@@ -151,6 +153,34 @@ const cachemore = defineCollection({
         registrationLink: z.string(),
         willAttendLink: z.string(),
         planYourTripLink: z.string(),
+        footer: optionalGroup(
+          z.object({
+            heading: z.string(),
+            details: list(z.string()),
+            socialLinks: list(
+              z.object({
+                label: z.string(),
+                link: z.url(),
+                icon: z.enum(['event', 'facebook', 'group', 'mail']),
+              }),
+            ),
+            quickLinksHeading: z.string(),
+            quickLinks: list(
+              z.object({
+                label: z.string(),
+                link: z.string(),
+              }),
+            ),
+            map: optionalGroup(
+              z.object({
+                embedLink: z
+                  .url()
+                  .startsWith('https://www.google.com/maps/embed'),
+                label: z.string(),
+              }),
+            ),
+          }),
+        ),
       })
       .refine((event) => event.endDate >= event.startDate, {
         message: 'The end date must be on or after the start date',

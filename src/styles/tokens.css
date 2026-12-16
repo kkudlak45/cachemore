@@ -26,6 +26,8 @@
   --color-social: #3c657e;
   --color-hills-far: #a9bbd1;
   --color-hills-near: #6886ab;
+  --color-event-footer-bg: #37769d;
+  --color-event-footer-text: #ffffff;
 
   --font-body:
     'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

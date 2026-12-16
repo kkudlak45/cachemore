@@ -49,7 +49,7 @@ public/                      # favicons and other files served as-is
 
 - The home page was built from the stakeholder's Claude prototype ("CacheMore.com prototype"). Text in `[square brackets]` and photo placeholders are deliberate: they mark where real content goes, so keep them until it arrives.
 - Every file in `src/content/pages/` is published at `/<filename>/` by `src/pages/[...slug].astro`. The folder is empty for now, which makes the build print a harmless "collection is empty" warning.
-- Events: `/cachemore/` shows the event whose `startDate` year matches `currentCacheMoreYear` in `site.yaml`; `/cachemore/<year>/` exists for every event (the archive). The file name doesn't matter.
+- Events: `/cachemore/` shows the event whose `startDate` year matches `currentCacheMoreYear` in `site.yaml`; `/cachemore/<year>/` exists for every event (the archive). The file name doesn't matter. An event with a `footer` in its frontmatter (only 2026 so far, ported from last year's event site) shows that `EventFooter` on its pages in place of the site footer.
 - Links in content files: a path starting with `/` is a page on this site and goes through `resolveLink()`; anything else (`https://...`, `#`) is used as-is. `#` means "page not built yet".
 
 Planned additions:

@@ -1,0 +1,241 @@
+---
+import { Image } from 'astro:assets';
+import Container from './Container.astro';
+import MaterialIcon from './MaterialIcon.astro';
+import type { CacheMoreEvent } from '../lib/events';
+import { isExternalLink, resolveLink } from '../lib/url';
+
+type EventFooterContent = NonNullable<CacheMoreEvent['data']['footer']>;
+
+interface Props {
+  event: CacheMoreEvent;
+  footer: EventFooterContent;
+}
+
+const { event, footer } = Astro.props;
+---
+
+<footer>
+  <Container>
+    <div class="columns">
+      <section class="event" aria-labelledby="footer-heading">
+        <Image
+          class="logo"
+          src={event.data.logo}
+          alt={event.data.logoAlt}
+          widths={[240, 480, 720]}
+          sizes="(min-width: 900px) 240px, 80vw"
+        />
+        <div class="event-text">
+          <h2 id="footer-heading">{footer.heading}</h2>
+          <div class="details">
+            {footer.details.map((line) => (
+              <p>{line}</p>
+            ))}
+          </div>
+          <ul class="socials">
+            {footer.socialLinks.map((social) => (
+              <li>
+                <a
+                  href={social.link}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${social.label} (opens in a new tab)`}
+                  title={social.label}
+                >
+                  <MaterialIcon name={social.icon} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div class="explore">
+        <nav aria-labelledby="quick-links-heading">
+          <h2 id="quick-links-heading">{footer.quickLinksHeading}</h2>
+          <ul>
+            {footer.quickLinks.map((quickLink) => {
+              const external = isExternalLink(quickLink.link);
+              return (
+                <li>
+                  <a
+                    href={resolveLink(quickLink.link)}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener' : undefined}
+                  >
+                    {quickLink.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        {footer.map && (
+          <iframe
+            class="map"
+            src={footer.map.embedLink}
+            title={footer.map.label}
+            width="240"
+            height="240"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          />
+        )}
+      </div>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  footer {
+    --media-size: 15rem;
+
+    margin-top: auto;
+    padding-block: var(--space-3);
+    background: var(--color-event-footer-bg);
+    color: var(--color-event-footer-text);
+  }
+
+  footer :focus-visible {
+    outline-color: var(--color-event-footer-text);
+  }
+
+  .columns {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    color: inherit;
+  }
+
+  p,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .event,
+  .explore {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .logo {
+    width: 80%;
+    border-radius: var(--radius-lg);
+  }
+
+  .event-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+  }
+
+  .socials {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    transition: background-color 150ms;
+  }
+
+  .socials a:hover {
+    background: color-mix(
+      in srgb,
+      var(--color-event-footer-text) 15%,
+      transparent
+    );
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .map {
+    order: -1;
+    width: min(80%, 20rem);
+    height: auto;
+    aspect-ratio: 1;
+    border: 0;
+  }
+
+  @media (min-width: 900px) {
+    .columns {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .event,
+    .explore {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .event {
+      text-align: start;
+    }
+
+    .explore {
+      justify-content: flex-end;
+      text-align: end;
+    }
+
+    .logo {
+      align-self: flex-start;
+      width: auto;
+      max-width: var(--media-size);
+      max-height: var(--media-size);
+    }
+
+    .event-text {
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .socials {
+      margin-inline-start: calc(-1 * var(--space-2));
+    }
+
+    nav {
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .map {
+      order: 0;
+      width: var(--media-size);
+    }
+  }
+</style>

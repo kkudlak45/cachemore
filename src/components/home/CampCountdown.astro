@@ -42,7 +42,9 @@ const {
         </Eyebrow>
         <h2>{copy.heading}</h2>
         <p>{teaser}</p>
-        <Countdown to={countdownTo} label={`Time until ${title}`} />
+        {countdownTo && (
+          <Countdown to={countdownTo} label={`Time until ${title}`} />
+        )}
         <div class="actions">
           <Button href={event.data.registrationLink}>
             {copy.registerButtonText}

@@ -38,7 +38,9 @@ const pageTitle =
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <slot name="footer">
+      <Footer />
+    </slot>
   </body>
 </html>
 
