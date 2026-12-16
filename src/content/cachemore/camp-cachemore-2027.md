@@ -9,7 +9,7 @@ logo: ../../assets/uploads/camp-cachemore-2027.png
 logoAlt: Camp CacheMore, Morgantown, WV
 teaser: The Hibern8 have returned to Morgantown and are wreaking havoc on Camp CacheMore. Can you find the caches and solve the puzzles to restore order before the final campfire?
 registrationLink: '#'
-willAttendLink: '#'
+willAttendLink: https://www.geocaching.com/live/geocache/GCBT5EG/log
 planYourTripLink: '#'
 ---
 
